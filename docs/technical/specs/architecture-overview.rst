@@ -4,7 +4,7 @@ Architecture Overview
 
 Requirement Mapping
 -------------------
-Fulfills ``[FUNC-001]``, ``[FUNC-002]``, ``[FUNC-003]``, ``[FUNC-004]``, ``[FUNC-005]``, ``[FUNC-006]``, ``[FUNC-007]``.
+Fulfills ``[FUNC-001]``, ``[FUNC-002]``, ``[FUNC-003]``, ``[FUNC-004]``, ``[FUNC-005]``, ``[FUNC-006]``, ``[FUNC-007]``, ``[FUNC-008]``.
 
 System Architecture Diagram
 ---------------------------
@@ -15,15 +15,15 @@ System Architecture Diagram
 
 Library Layout and Namespaces
 -----------------------------
-The library source is organized under the ``Crystal::Cbor::Fido`` namespace with zero external runtime dependencies (``[FUNC-005]``):
+The library source is organized under the ``Crystal::Cbor::Fido`` namespace with zero external runtime dependencies per ``[FUNC-005]``:
 
-* **``src/crystal-cbor-fido.cr``**: Top-level module entrypoint providing ``.encode``, ``.decode``, ``.compare_canonical_bytes``, and ``.fits_in_float32_exactly?``.
-* **``src/crystal-cbor-fido/types.cr``**: Recursive ``Value`` union alias and domain exception hierarchy ``CborError``, ``CanonicalError``, and ``DepthError``.
-* **``src/crystal-cbor-fido/float16.cr``**: IEEE 754 half-precision ``binary16`` bit manipulation, subnormal scaling (:math:`2^{-24}`), round-to-nearest-even rounding, and lossless representability checks.
-* **``src/crystal-cbor-fido/encoder.cr``**: Deterministic Canonical CBOR serializer with ``MAX_DEPTH = 16`` enforcement and pre-serialized ``MapEntry`` key sorting.
-* **``src/crystal-cbor-fido/decoder.cr``**: Strict Canonical CBOR deserializer with minimal-width verification, :math:`O(1)` streaming map key order checks, ``MAX_DEPTH = 16``, and cumulative ``MAX_LEN = 10_000_000_u64`` allocation accounting.
-* **``src/crystal-cbor-fido/bounded_io.cr``**: Byte-counting ``BoundedIO`` stream wrapper enforcing ``max_bytes`` read ceilings and non-destructive trailing-byte EOF inspection.
-* **``src/crystal-cbor-fido/serializable.cr``**: Compile-time ``CBOR::Serializable`` mixin, ``@[CBOR::Field]`` and ``@[CBOR::Serializable::Options]`` annotations, and ``Codec`` type-conversion helpers.
+* ``src/crystal-cbor-fido.cr``: Top-level module entrypoint providing ``.encode``, ``.decode``, ``.compare_canonical_bytes``, and ``.fits_in_float32_exactly?``.
+* ``src/crystal-cbor-fido/types.cr``: Recursive ``Value`` union alias and domain exception hierarchy ``CborError``, ``CanonicalError``, and ``DepthError``.
+* ``src/crystal-cbor-fido/float16.cr``: IEEE 754 half-precision ``binary16`` bit manipulation, subnormal scaling down to :math:`2^{-24}`, round-to-nearest-even rounding, and lossless representability checks.
+* ``src/crystal-cbor-fido/encoder.cr``: Deterministic Canonical CBOR serializer with ``MAX_DEPTH = 16`` enforcement and pre-serialized ``MapEntry`` key sorting.
+* ``src/crystal-cbor-fido/decoder.cr``: Strict Canonical CBOR deserializer with minimal-width verification, :math:`O(1)` streaming map key order checks, ``MAX_DEPTH = 16``, and cumulative ``MAX_LEN = 10_000_000_u64`` allocation accounting.
+* ``src/crystal-cbor-fido/bounded_io.cr``: Byte-counting ``BoundedIO`` stream wrapper enforcing ``max_bytes`` read ceilings and non-destructive trailing-byte EOF inspection.
+* ``src/crystal-cbor-fido/serializable.cr``: Compile-time ``CBOR::Serializable`` mixin, ``@[CBOR::Field]`` and ``@[CBOR::Serializable::Options]`` annotations, and ``Codec`` type-conversion helpers.
 
 [TECH-001] Canonical Encoder and CTAP2 Map Key Sorting
 ------------------------------------------------------
@@ -64,9 +64,9 @@ IEEE 754 Narrowest Representation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ``Encoder#encode_float`` narrows every ``Float64`` scalar through the lossless hierarchy ``Float64`` -> ``Float32`` -> ``Float16``:
 
-* Positive zero must encode as canonical ``Float16`` ``+0.0`` (``0x0000``, wire bytes ``0xf90000``), and negative zero must encode as ``-0.0`` (``0x8000``, wire bytes ``0xf98000``).
-* All ``NaN`` values must normalize to the canonical quiet ``Float16`` bit pattern ``0x7e00`` (wire bytes ``0xf97e00``).
-* Normalized and subnormal (:math:`1 \times 2^{-24}`) values convert via bit-level exponent re-biasing and round-to-nearest-even with guard and sticky bit inspection in ``Float16.from_float64``, verified by lossless round-trip comparison ``Float16.to_float64(bits) == value``.
+* Positive zero must encode as canonical ``Float16`` ``+0.0`` with bit pattern ``0x0000`` and wire bytes ``0xf90000``, and negative zero must encode as ``-0.0`` with bit pattern ``0x8000`` and wire bytes ``0xf98000``.
+* All ``NaN`` values must normalize to the canonical quiet ``Float16`` bit pattern ``0x7e00`` and wire bytes ``0xf97e00``.
+* Normalized and subnormal :math:`1 \times 2^{-24}` values convert via bit-level exponent re-biasing and round-to-nearest-even with guard and sticky bit inspection in ``Float16.from_float64``, verified by lossless round-trip comparison ``Float16.to_float64(bits) == value``.
 
 .. code-block:: crystal
 
@@ -93,8 +93,8 @@ Minimal-Width and Float Narrowing Verification
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ``Decoder`` validates every incoming token before materializing Crystal values:
 
-* Non-minimal integer or length headers (e.g., value ``< 24`` encoded with additional info ``24``) raise ``CanonicalError``.
-* Negative integers (Major Type 1) decode via 128-bit signed intermediate arithmetic ``-1_i128 - val.to_i128`` and raise ``CborError`` if the result underflows ``Int64::MIN``.
+* Non-minimal integer or length headers, such as a value ``< 24`` encoded with additional info ``24``, raise ``CanonicalError``.
+* Major Type 1 negative integers decode via 128-bit signed intermediate arithmetic ``-1_i128 - val.to_i128`` and raise ``CborError`` if the result underflows ``Int64::MIN``.
 * ``Float16`` values reject any ``NaN`` bit pattern other than ``0x7e00``.
 * ``Float32`` values reject ``NaN`` and any value losslessly representable in ``Float16``.
 * ``Float64`` values reject ``NaN`` and any value losslessly representable in ``Float16`` or ``Float32``.
@@ -119,12 +119,12 @@ Fulfills ``[FUNC-006]``.
 
 Declarative Struct and Class Mapping for v0.2.2
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In Phase 2 ``v0.2.2``, ``Crystal::Cbor::Fido::Serializable`` (aliased as ``CBOR::Serializable``) will use Crystal compile-time AST macros (``macro included``, ``@[CBOR::Field]``, and ``@[CBOR::Serializable::Options(strict: Bool = true)]``) to synthesize zero-boilerplate ``#to_cbor(io : IO)``, ``#to_cbor : Bytes``, and ``.from_cbor(source : Bytes | IO)`` methods on domain structs and classes:
+In Phase 2 ``v0.2.2``, ``Crystal::Cbor::Fido::Serializable``, aliased as ``CBOR::Serializable``, uses Crystal compile-time AST macros ``macro included``, ``@[CBOR::Field]``, and ``@[CBOR::Serializable::Options(strict: Bool = true)]`` to synthesize zero-boilerplate ``#to_cbor(io : IO)``, ``#to_cbor : Bytes``, and ``.from_cbor(source : Bytes | IO)`` methods on domain structs and classes:
 
-* ``@[CBOR::Field(key: 1_i64)]`` maps instance variables to integer COSE keys (e.g., ``kty: 1``, ``alg: 3``, ``crv: -1``, ``x: -2``, ``y: -3``) or string WebAuthn keys.
+* ``@[CBOR::Field(key: 1_i64)]`` maps instance variables to integer COSE keys such as ``kty: 1``, ``alg: 3``, ``crv: -1``, ``x: -2``, and ``y: -3``, or string WebAuthn keys.
 * ``@[CBOR::Field(ignore: true)]`` excludes transient instance variables from serialization and deserialization.
 * During encoding, the macro emits fields into pre-sorted CTAP2 canonical key order so serialized maps satisfy RFC 8949 Section 4.2 without intermediate ``Hash(Value, Value)`` heap allocations.
-* During decoding, the generated initializer unconditionally enforces strict CTAP2 canonical key ordering and unconditionally raises ``CanonicalError`` on duplicate CBOR map keys regardless of mode. ``@[CBOR::Serializable::Options(strict: Bool = true)]`` controls solely whether unknown/unmapped CBOR keys raise ``CborError`` (``strict: true``, default) or are skipped after canonical key-order validation (``strict: false``), while missing required fields or type mismatches always raise ``CborError``.
+* During decoding, the generated initializer unconditionally enforces strict CTAP2 canonical key ordering and unconditionally raises ``CanonicalError`` on duplicate CBOR map keys regardless of mode. ``@[CBOR::Serializable::Options(strict: Bool = true)]`` controls solely whether unknown/unmapped CBOR keys raise ``CborError`` under default ``strict: true`` or are skipped after canonical key-order validation under ``strict: false``, while missing required fields or type mismatches always raise ``CborError``.
 
 [TECH-007] Bounded Streaming IO Cursor Architecture
 ---------------------------------------------------
@@ -132,8 +132,62 @@ Fulfills ``[FUNC-007]``.
 
 Streaming Encode and Decode with Configurable Guards for v0.2.2
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In Phase 2 ``v0.2.2``, ``Encoder`` and ``Decoder`` will expose direct streaming ``IO`` class methods with explicit, caller-configurable resource bounds aligned with Phase 1 constants:
+In Phase 2 ``v0.2.2``, ``Encoder`` and ``Decoder`` expose direct streaming ``IO`` class methods with explicit, caller-configurable resource bounds aligned with Phase 1 constants:
 
-* ``Encoder.encode(value, io : IO, max_depth : Int32 = MAX_DEPTH) : Nil`` serializes ``Value`` or ``CBOR::Serializable`` instances directly into any target ``IO`` without intermediate top-level buffer copying, defaulting ``max_depth`` to ``MAX_DEPTH`` (``16``).
-* ``Decoder.decode(io : IO, max_depth : Int32 = MAX_DEPTH, max_bytes : UInt64 = 1_048_576_u64, eof_check : Bool = true) : Value`` wraps the input stream in a byte-counting cursor that tracks exact bytes read alongside container nesting depth. ``max_depth`` defaults to ``MAX_DEPTH`` (``16``), and ``max_bytes`` defaults to ``1_048_576_u64`` (1 MiB streaming budget, capped by the absolute ceiling ``MAX_LEN = 10_000_000_u64``), raising ``DepthError`` when nesting exceeds ``max_depth`` and ``CborError`` when consumed or declared bytes exceed ``max_bytes``. When ``eof_check: true`` (default), the decoder verifies that the underlying ``IO`` has reached EOF after decoding a single top-level CBOR item and raises ``CanonicalError`` if trailing bytes remain; multi-frame stream callers pass ``eof_check: false`` to decode sequential frames from a persistent stream.
-* The streaming codec will be verified against the full RFC 8949 Appendix A diagnostic test vector suite.
+* ``Encoder.encode(value, io : IO, max_depth : Int32 = MAX_DEPTH) : Nil`` serializes ``Value`` or ``CBOR::Serializable`` instances directly into any target ``IO`` without intermediate top-level buffer copying, defaulting ``max_depth`` to ``MAX_DEPTH`` at ``16``.
+* ``Decoder.decode(io : IO, max_depth : Int32 = MAX_DEPTH, max_bytes : UInt64 = 1_048_576_u64, eof_check : Bool = true) : Value`` wraps the input stream in a byte-counting cursor that tracks exact bytes read alongside container nesting depth. ``max_depth`` defaults to ``MAX_DEPTH`` at ``16``, and ``max_bytes`` defaults to ``1_048_576_u64``, a 1 MiB streaming budget capped by the absolute ceiling ``MAX_LEN = 10_000_000_u64``, raising ``DepthError`` when nesting exceeds ``max_depth`` and ``CborError`` when consumed or declared bytes exceed ``max_bytes``. Under the default ``eof_check: true``, the decoder verifies that the underlying ``IO`` has reached EOF after decoding a single top-level CBOR item and raises ``CanonicalError`` if trailing bytes remain; multi-frame stream callers pass ``eof_check: false`` to decode sequential frames from a persistent stream.
+* The streaming codec is verified against the full RFC 8949 Appendix A diagnostic test vector suite.
+
+[TECH-008] Reproducible Alpine 1.22.3 CI and GitLab Pages Portal Architecture
+-----------------------------------------------------------------------------
+Fulfills ``[FUNC-008]``.
+
+Pinned Alpine Linux 1.22.3 Container Baseline
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In Phase 3 ``v0.2.3``, ``.gitlab-ci.yml`` pins ``default: image: crystallang/crystal:1.22.3-alpine`` so every ``test`` and ``deploy`` stage job runs against a deterministic Crystal ``1.22.3`` compiler and musl libc runtime on Alpine Linux. Mutable ``latest`` image tags and Debian or Ubuntu container images are strictly prohibited across the CI configuration.
+
+Fail-Closed Sphinx Builder and Deterministic Pages Target
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``docs/GNUmakefile`` invokes ``$(SPHINXBUILD) -W -b dirhtml "$(SOURCEDIR)" "$(BUILDDIR)"`` inside its ``dirhtml`` rule so any Sphinx syntax, cross-reference, or toctree warning terminates the build with a non-zero exit status.
+
+Root ``GNUmakefile`` registers ``pages`` in ``.PHONY``, builds both documentation trees, stages ``public/`` exclusively from compiled HTML outputs, verifies required entrypoints and source-exclusion invariants, and removes ``public`` during ``make clean``:
+
+.. code-block:: make
+
+   pages: ## Assemble compiled Sphinx dirhtml and Crystal API docs into public/
+   	$(CRYSTAL) docs -o docs/technical/api
+   	$(MAKE) -C docs dirhtml
+   	rm -rf public
+   	mkdir -p public/technical/api
+   	cp -r docs/build/dirhtml/. public/
+   	cp -r docs/technical/api/. public/technical/api/
+   	test -f public/index.html
+   	test -f public/technical/api/index.html
+   	test -z "$$(find public -name '*.rst' -o -name 'conf.py')"
+
+   clean: ## Remove generated documentation and build artifacts
+   	rm -rf public docs/technical/api docs/build .crystal lib bin shard.lock
+
+GitLab Pages Deployment Pipeline
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The ``pages`` job in ``.gitlab-ci.yml`` depends on ``needs: ["test"]`` with ``cache: []``, installs ``make``, ``py3-sphinx``, and ``py3-sphinx_rtd_theme`` via ``apk add --no-cache make py3-sphinx py3-sphinx_rtd_theme``, and executes ``make pages`` to publish only pre-rendered HTML assets on ``$CI_DEFAULT_BRANCH``:
+
+.. code-block:: yaml
+
+   default:
+     image: crystallang/crystal:1.22.3-alpine
+
+   pages:
+     stage: deploy
+     needs: ["test"]
+     cache: []
+     before_script:
+       - apk add --no-cache make py3-sphinx py3-sphinx_rtd_theme
+     script:
+       - make pages
+     artifacts:
+       paths:
+         - public
+       expire_in: 1 week
+     rules:
+       - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

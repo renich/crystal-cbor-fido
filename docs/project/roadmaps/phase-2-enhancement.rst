@@ -19,20 +19,20 @@ Milestone 2.1: Compile-Time CBOR::Serializable Macro
 TASK-201: CBOR::Field Annotation and Canonical Key Metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Status**: Completed (``v0.2.2``)
+* **Status**: Completed in ``v0.2.2``
 * **Fulfills**: ``[FUNC-006]``, ``[TECH-006]``
 * **Blocked By**: ``TASK-105``
 * **Unblocks**: ``TASK-202``
-* **Deliverable**: Define the ``@[CBOR::Field(key: ..., ignore: ...)]`` and ``@[CBOR::Serializable::Options(strict: Bool = true)]`` annotations and compile-time key-serialization helpers supporting both integer COSE labels (``1``, ``3``, ``-1``, ``-2``, ``-3``) and UTF-8 string keys.
+* **Deliverable**: Define the ``@[CBOR::Field(key: ..., ignore: ...)]`` and ``@[CBOR::Serializable::Options(strict: Bool = true)]`` annotations and compile-time key-serialization helpers supporting both integer COSE labels ``1``, ``3``, ``-1``, ``-2``, and ``-3`` and UTF-8 string keys.
 
 TASK-202: CBOR::Serializable AST Macro Synthesis
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Status**: Completed (``v0.2.2``)
+* **Status**: Completed in ``v0.2.2``
 * **Fulfills**: ``[FUNC-006]``, ``[TECH-006]``
 * **Blocked By**: ``TASK-201``
 * **Unblocks**: ``TASK-203``
-* **Deliverable**: Implement the ``Crystal::Cbor::Fido::Serializable`` (``CBOR::Serializable``) module macro synthesizing ``#to_cbor`` and ``.from_cbor`` on Crystal structs and classes with pre-sorted CTAP2 canonical field emission, unconditional ``CanonicalError`` on duplicate CBOR map keys regardless of mode, and ``strict: Bool = true`` unknown-key handling.
+* **Deliverable**: Implement the ``Crystal::Cbor::Fido::Serializable`` module macro, aliased as ``CBOR::Serializable``, synthesizing ``#to_cbor`` and ``.from_cbor`` on Crystal structs and classes with pre-sorted CTAP2 canonical field emission, unconditional ``CanonicalError`` on duplicate CBOR map keys regardless of mode, and ``strict: Bool = true`` unknown-key handling.
 
 Milestone 2.2: Bounded Streaming IO and RFC 8949 Appendix A Vectors
 -------------------------------------------------------------------
@@ -40,7 +40,7 @@ Milestone 2.2: Bounded Streaming IO and RFC 8949 Appendix A Vectors
 TASK-203: Bounded Streaming IO Cursor Codec
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Status**: Completed (``v0.2.2``)
+* **Status**: Completed in ``v0.2.2``
 * **Fulfills**: ``[FUNC-007]``, ``[TECH-005]``, ``[TECH-007]``
 * **Blocked By**: ``TASK-202``
 * **Unblocks**: ``TASK-204``
@@ -49,10 +49,10 @@ TASK-203: Bounded Streaming IO Cursor Codec
 TASK-204: RFC 8949 Appendix A Vector Conformance Suite
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Status**: Completed (``v0.2.2``)
+* **Status**: Completed in ``v0.2.2``
 * **Fulfills**: ``[FUNC-007]``, ``[TECH-005]``, ``[TECH-007]``
 * **Blocked By**: ``TASK-203``
-* **Unblocks**: ``v0.2.2`` Release
+* **Unblocks**: ``v0.2.2`` Release, ``TASK-301``
 * **Deliverable**: Integrate the complete RFC 8949 Appendix A diagnostic vector corpus into ``spec/``, verifying bit-exact canonical encoding, strict decoding rejection of non-canonical vectors, and bounded streaming ``IO`` conformance.
 
 Critical Path

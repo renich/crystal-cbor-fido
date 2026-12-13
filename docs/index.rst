@@ -20,10 +20,10 @@ Documentation Architecture
      - Strategic vision, FIDO2/WebAuthn ecosystem goals, and user personas.
      - :doc:`Business Specifications <business/spec>`
    * - **Functional Specifications**
-     - Requirements ``[FUNC-001]``..``[FUNC-007]``, canonical encoding/decoding contracts, and error semantics.
+     - Requirements ``[FUNC-001]``..``[FUNC-008]``, canonical encoding/decoding contracts, and error semantics.
      - :doc:`Functional Specifications <functional/spec>`
    * - **Technical Architecture**
-     - Internal architecture ``[TECH-001]``..``[TECH-007]``, IEEE 754 ``Float16`` math, coding standards, threat model, and release playbook.
+     - Internal architecture ``[TECH-001]``..``[TECH-008]``, IEEE 754 ``Float16`` math, coding standards, threat model, CI pipeline, and release playbook.
      - :doc:`Technical Architecture <technical/spec>`
    * - **Architecture Decisions**
      - Immutable Architecture Decision Records and cryptographic serialization trade-off analyses.

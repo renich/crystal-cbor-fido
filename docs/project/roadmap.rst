@@ -4,7 +4,7 @@ Project Roadmap
 
 Overview
 --------
-This document tracks the sequenced phase milestones, atomic task dependency graphs, and bidirectional requirement traceability (``[FUNC-001]`` through ``[FUNC-007]`` and ``[TECH-001]`` through ``[TECH-007]``) for ``crystal-cbor-fido``.
+This document tracks the sequenced phase milestones, atomic task dependency graphs, and bidirectional requirement traceability across ``[FUNC-001]`` through ``[FUNC-008]`` and ``[TECH-001]`` through ``[TECH-008]`` for ``crystal-cbor-fido``.
 
 Macro Dependency Graph
 ----------------------
@@ -32,6 +32,10 @@ Executive Phase Summary
      - ``v0.2.2``
      - Completed
      - ``[FUNC-006]``, ``[FUNC-007]``, ``[TECH-005]``..``[TECH-007]``
+   * - :doc:`roadmaps/phase-3-hardening`
+     - ``v0.2.3``
+     - Planned ``[ ]``
+     - ``[FUNC-008]``, ``[TECH-008]``
 
 .. toctree::
    :maxdepth: 1
@@ -39,4 +43,5 @@ Executive Phase Summary
 
    roadmaps/phase-1-mvp
    roadmaps/phase-2-enhancement
+   roadmaps/phase-3-hardening
    audits/index

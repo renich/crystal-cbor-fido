@@ -12,3 +12,4 @@ This section contains immutable Architecture Decision Records documenting major 
 
    2026-10-18-initial-architecture
    2026-10-18-phase-2-serializable-and-streaming
+   2026-12-13-phase-3-hardening

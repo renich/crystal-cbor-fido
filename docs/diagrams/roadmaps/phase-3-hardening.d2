@@ -1,0 +1,68 @@
+direction: right
+
+vars: {
+  d2-config: {
+    layout-engine: dagre
+    theme: 4
+    pad: 40
+  }
+}
+
+classes: {
+  milestone_planned: {
+    style: {
+      stroke: "#2B6CB0"
+      stroke-width: 2
+      border-radius: 8
+      fill: "#EBF8FF"
+    }
+  }
+  task_done: {
+    shape: rectangle
+    style: {
+      stroke: "#2F855A"
+      stroke-width: 2
+      border-radius: 6
+      fill: "#C6F6D5"
+      font-color: "#22543D"
+    }
+  }
+  task_planned: {
+    shape: rectangle
+    style: {
+      stroke: "#3182CE"
+      stroke-width: 2
+      border-radius: 6
+      fill: "#BEE3F8"
+      font-color: "#2A4365"
+    }
+  }
+  release_gate: {
+    shape: hexagon
+    style: {
+      stroke: "#2B6CB0"
+      stroke-width: 2
+      fill: "#EBF8FF"
+      font-color: "#2A4365"
+    }
+  }
+}
+
+prereq: "TASK-204: RFC 8949 Appendix A Vectors\nPhase 2 Exit Milestone\nStatus: Completed v0.2.2" {
+  class: task_done
+}
+
+m3_1: "Milestone 3.1: Reproducible CI & Rendered Documentation Portal" {
+  class: milestone_planned
+
+  t301: "TASK-301: Alpine 1.22.3 CI & Deterministic Pages Target\nFulfills: [FUNC-008], [TECH-008]\nBlocked By: TASK-204 | Unblocks: v0.2.3 Release\nStatus: Planned [ ]" {
+    class: task_planned
+  }
+}
+
+release_v023: "v0.2.3 Release Gate\nZero Raw RST in public/" {
+  class: release_gate
+}
+
+prereq -> m3_1.t301: "Unblocks"
+m3_1.t301 -> release_v023: "Critical Path"
