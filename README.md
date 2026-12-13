@@ -98,19 +98,25 @@ puts "Decoded Data: #{decoded_data.inspect}"
 
 ## Build System Targets
 
-The repository includes a standard `GNUmakefile`:
+The repository includes a GNU Coding Standards `GNUmakefile`:
 
 | Target | Description |
 | :--- | :--- |
-| `make all` | Runs `lint` (`crystal tool format --check`, Ameba, Flaw) and `test` (`crystal spec`) |
-| `make check` | Alias for `test` target per GNU standards |
-| `make test` | Executes the Crystal spec suite (`crystal spec`) |
+| `make` or `make all` | Type-checks library sources via `build` without running specs or linters |
+| `make build` | Compiles and type-checks `src/crystal-cbor-fido.cr` with `--no-codegen` |
+| `make check` | Runs the Crystal spec test suite per GNU standards |
+| `make test` | Convenience alias for `make check` |
 | `make lint` | Runs `crystal tool format --check`, `bin/ameba --all`, and `bin/flaw scan .` |
-| `make format` | Formats Crystal source and spec files (`crystal tool format src spec`) |
-| `make doc-check` | Lints all reStructuredText files using `crstlint` and `rstcheck` |
-| `make docs` | Generates Crystal API docs (`docs/technical/api`) and Sphinx `dirhtml` (`docs/build/dirhtml`) |
-| `make deps` | Installs Shards dependencies and builds `bin/ameba` and `bin/flaw` |
-| `make clean` | Removes generated documentation, linter binaries, and build artifacts |
+| `make format` | Formats Crystal source and spec files via `crystal tool format src spec` |
+| `make doc-check` | Validates reStructuredText files with `crstlint` and `rstcheck` |
+| `make docs` | Generates Crystal API docs in `docs/technical/api` and Sphinx `dirhtml` in `docs/build/dirhtml` |
+| `make pages` | Assembles rendered Sphinx `dirhtml` and Crystal API HTML into `public/` |
+| `make install` | Installs documentation into `$(DESTDIR)$(docdir)` |
+| `make uninstall` | Removes installed documentation from `$(DESTDIR)$(docdir)` |
+| `make mostlyclean` | Removes generated documentation and intermediate caches while preserving `bin/` and `lib/` |
+| `make clean` | Removes built binaries and generated documentation while preserving `lib/` |
+| `make distclean` | Runs `clean` and removes `lib/`, `.shards/`, and `shard.lock` |
+| `make maintainer-clean` | Runs `distclean` and removes maintainer-regenerated artifacts |
 
 ---
 

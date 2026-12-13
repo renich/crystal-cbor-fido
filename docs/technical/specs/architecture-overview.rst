@@ -154,19 +154,23 @@ Root ``GNUmakefile`` registers ``pages`` in ``.PHONY``, builds both documentatio
 
 .. code-block:: make
 
-   pages: ## Assemble compiled Sphinx dirhtml and Crystal API docs into public/
+   docs: ## Generate Crystal API reference and Sphinx dirhtml portal
+   	rm -rf docs/technical/api
    	$(CRYSTAL) docs -o docs/technical/api
-   	$(MAKE) -C docs dirhtml
+   	$(MAKE) -C docs dirhtml SPHINXBUILD="$(SPHINXBUILD)"
+
+   pages: docs ## Assemble rendered Sphinx and Crystal API HTML into public/
    	rm -rf public
    	mkdir -p public/technical/api
-   	cp -r docs/build/dirhtml/. public/
-   	cp -r docs/technical/api/. public/technical/api/
+   	cp -R docs/build/dirhtml/. public/
+   	rm -rf public/.doctrees public/.buildinfo
+   	cp -R docs/technical/api/. public/technical/api/
    	test -f public/index.html
    	test -f public/technical/api/index.html
    	test -z "$$(find public -name '*.rst' -o -name 'conf.py')"
 
-   clean: ## Remove generated documentation and build artifacts
-   	rm -rf public docs/technical/api docs/build .crystal lib bin shard.lock
+   clean: ## Remove built artifacts and generated documentation
+   	rm -rf bin docs/technical/api docs/build public .crystal coverage
 
 GitLab Pages Deployment Pipeline
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

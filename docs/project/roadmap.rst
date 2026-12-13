@@ -34,7 +34,7 @@ Executive Phase Summary
      - ``[FUNC-006]``, ``[FUNC-007]``, ``[TECH-005]``..``[TECH-007]``
    * - :doc:`roadmaps/phase-3-hardening`
      - ``v0.2.3``
-     - Planned ``[ ]``
+     - Completed
      - ``[FUNC-008]``, ``[TECH-008]``
 
 .. toctree::

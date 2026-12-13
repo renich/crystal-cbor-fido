@@ -55,11 +55,13 @@ Step-by-Step Release Execution Playbook
 
 Step 1: Local Quality Assurance and Spec Verification
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Execute the full test suite, static analyzers, documentation linters, and rendered GitLab Pages portal assembly locally:
+Execute the build check, static analyzers, spec test suite, documentation linters, and rendered GitLab Pages portal assembly locally:
 
 .. code-block:: bash
 
-   make all
+   make
+   make lint
+   make check
    make doc-check
    make pages
 

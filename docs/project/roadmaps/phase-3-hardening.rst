@@ -19,7 +19,7 @@ Milestone 3.1: Reproducible CI and Rendered Documentation Portal
 TASK-301: Pin Alpine 1.22.3 CI and Deterministic GitLab Pages Build
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Status**: Planned ``[ ]``
+* **Status**: Completed ``[x]``
 * **Fulfills**: ``[FUNC-008]``, ``[TECH-008]``
 * **Blocked By**: ``TASK-204``
 * **Unblocks**: ``v0.2.3`` Release

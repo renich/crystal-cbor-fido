@@ -14,11 +14,11 @@ This document serves as a persistent memory and maintenance guide for the projec
 To ensure the codebase remains exemplary, any future modifications or agent orchestrations MUST adhere to the following established knowledge:
 
 ### 1. Build & Dependencies
-- **System Libraries**: This project compiles directly against system libraries.
-  - **Fedora/RHEL**: Requires `sudo dnf install -y libsodium-devel tpm2-tss-devel`.
-  - **Alpine (CI/CD)**: Requires `apk add --no-cache make git libsodium-dev tpm2-tss-dev pcre2-dev`.
-- **Build System**: The project explicitly uses a `GNUmakefile` for orchestration (`make test`, `make lint`, `make docs`, `make install`).
-- **Deployment**: The `make install` target is fully compliant with FHS 3 standards (defaulting to `/usr/local/share/doc/`).
+- **System Libraries**: Zero runtime C library dependencies; linter builds link against PCRE2 and LibYAML.
+  - **Fedora/RHEL**: Requires `crystal` and `shards`.
+  - **Alpine CI/CD**: Requires `apk add --no-cache make bash git pcre2-dev yaml-dev yaml-static py3-sphinx py3-sphinx_rtd_theme`.
+- **Build System**: The project uses a GNU Coding Standards `GNUmakefile`: `make` builds and type-checks sources only, `make check` runs the spec suite, `make lint` runs static analyzers, `make doc-check` validates `.rst` files, `make docs` and `make pages` render documentation, and `make install` honors `DESTDIR` and `docdir`.
+- **Deployment**: The `make install` target follows GNU and FHS 3 conventions, defaulting to `/usr/local/share/doc/crystal-cbor-fido`.
 
 ### 2. Testing & Quality Assurance
 - **TDD Requirement**: Code MUST be written alongside functional tests.
@@ -32,9 +32,9 @@ To ensure the codebase remains exemplary, any future modifications or agent orch
 - **Security**: The `flaw` binary is used for static application security testing. Fix vulnerabilities rather than silencing them.
 
 ### 4. Continuous Integration
-- **GitLab Pipeline**: The `.gitlab-ci.yml` strictly uses the `crystallang/crystal:latest` footprint.
-- **Documentation**: Whitepapers (`docs/whitepaper.rst`) and architectural documentation are built and deployed via GitLab Pages on the `master` branch.
-- **No GitHub Actions**: We strictly do not use GitHub workflows (no `.github/` folder).
+- **GitLab Pipeline**: `.gitlab-ci.yml` pins `crystallang/crystal:1.22.3-alpine` and executes `make all lint check doc-check` in `test` and `make pages` in `pages`.
+- **Documentation**: Sphinx `dirhtml` and Crystal API documentation are compiled and deployed via GitLab Pages on the `master` branch.
+- **No GitHub Actions**: Do not add GitHub Actions workflows or a `.github/` directory.
 
 ### 5. AI Agent Roles Used
 For historical context or future orchestration, the following roles were defined during genesis:

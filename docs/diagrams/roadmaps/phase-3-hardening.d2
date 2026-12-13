@@ -9,6 +9,14 @@ vars: {
 }
 
 classes: {
+  phase_done: {
+    style: {
+      stroke: "#2F855A"
+      stroke-width: 2
+      border-radius: 8
+      fill: "#F0FFF4"
+    }
+  }
   milestone_planned: {
     style: {
       stroke: "#2B6CB0"
@@ -53,10 +61,10 @@ prereq: "TASK-204: RFC 8949 Appendix A Vectors\nPhase 2 Exit Milestone\nStatus: 
 }
 
 m3_1: "Milestone 3.1: Reproducible CI & Rendered Documentation Portal" {
-  class: milestone_planned
+  class: phase_done
 
-  t301: "TASK-301: Alpine 1.22.3 CI & Deterministic Pages Target\nFulfills: [FUNC-008], [TECH-008]\nBlocked By: TASK-204 | Unblocks: v0.2.3 Release\nStatus: Planned [ ]" {
-    class: task_planned
+  t301: "TASK-301: Alpine 1.22.3 CI & Deterministic Pages Target\nFulfills: [FUNC-008], [TECH-008]\nBlocked By: TASK-204 | Unblocks: v0.2.3 Release\nStatus: Completed [x]" {
+    class: task_done
   }
 }
 
