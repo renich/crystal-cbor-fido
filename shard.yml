@@ -1,5 +1,5 @@
 name: crystal-cbor-fido
-version: 0.2.2
+version: 0.2.3
 description: >-
   Memory-safe, zero-dependency Canonical CBOR encoder and decoder for Crystal
   implementing RFC 8949 Section 4.2 and CTAP2 Section 6.

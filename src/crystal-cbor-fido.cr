@@ -5,7 +5,7 @@ module Crystal
     # Canonical CBOR encoder and decoder implementing RFC 8949 Section 4.2 and FIDO2 CTAP2 Section 6.
     module Fido
       # Current semantic version of the `crystal-cbor-fido` shard.
-      VERSION = "0.2.2"
+      VERSION = "0.2.3"
 
       # Encodes *value* into its deterministic Canonical CBOR byte representation.
       def self.encode(value : Value) : Bytes

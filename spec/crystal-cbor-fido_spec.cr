@@ -3,7 +3,7 @@ require "./spec_helper"
 # Verifies [FUNC-001] / [FUNC-002] / [FUNC-003]
 describe Crystal::Cbor::Fido do
   it "exposes the current shard version" do
-    Crystal::Cbor::Fido::VERSION.should eq("0.2.2")
+    Crystal::Cbor::Fido::VERSION.should eq("0.2.3")
   end
 
   describe "Float16 Precision & IEEE 754 Conformance" do

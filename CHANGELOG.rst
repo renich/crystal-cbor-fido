@@ -10,6 +10,25 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 [Unreleased]
 ============
 
+[0.2.3] - 2026-12-13
+====================
+
+.. rubric:: Added
+
+- Added ``make pages`` documentation portal assembly combining warning-gated Sphinx ``dirhtml`` output and ``crystal docs`` HTML under ``public/technical/api`` with ``html_copy_source = False`` and zero ``.rst``, ``.rst.txt``, or ``conf.py`` leakage, fulfilling ``[FUNC-008]`` and ``[TECH-008]``.
+- Added Phase 3 specifications, ``ADR-003``, roadmap, and D2 diagrams under ``docs/``.
+
+.. rubric:: Changed
+
+- Pinned ``.gitlab-ci.yml`` to ``crystallang/crystal:1.22.3-alpine`` and updated the ``pages`` job to deploy compiled HTML via ``make pages``.
+- Standardized ``GNUmakefile`` to GNU Coding Standards so default ``make`` runs build-only type-checking, separated ``check``/``test``, ``lint``, ``doc-check``, ``mostlyclean``, ``clean``, ``distclean``, and ``maintainer-clean``, and aligned ``docs/GNUmakefile`` to POSIX ``/bin/sh``.
+- Updated ``shard.yml`` development dependencies to ``ameba ~> 1.7.0`` and ``flaw ~> 0.1.0``.
+
+.. rubric:: Fixed
+
+- Fixed ``bin/flaw`` build entrypoint in ``GNUmakefile`` from ``lib/flaw/src/cli.cr`` to ``lib/flaw/src/main.cr`` so SAST scanning executes instead of exiting silently.
+- Fixed top-level nested ``module Crystal`` documentation in ``src/crystal-cbor-fido.cr`` so ``crystal docs`` emits ``Crystal::Cbor::Fido`` HTML API reference pages.
+
 [0.2.2] - 2026-10-18
 ====================
 

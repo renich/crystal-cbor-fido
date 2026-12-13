@@ -49,7 +49,7 @@ Add `crystal-cbor-fido` to your application's `shard.yml`:
 dependencies:
   crystal-cbor-fido:
     gitlab: renich/crystal-cbor-fido
-    version: ~> 0.2.2
+    version: ~> 0.2.3
 ```
 
 Then install the shard:
