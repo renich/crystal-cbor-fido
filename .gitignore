@@ -44,6 +44,5 @@ Thumbs.db
 *.swp
 *~
 
-# DO NOT ignore agent journaling records (.agents/journal)
-!.agents/
-!.agents/**
+# Agent state
+/.agents/
